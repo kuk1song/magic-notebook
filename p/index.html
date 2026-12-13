@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>玻璃面板 · 三种结构</title>
+<title>玻璃面板 · 上拉和四种质感</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f5f5f7; color: #1d1d1f; font: 400 16px/1.65 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; -webkit-text-size-adjust: 100%; }
@@ -21,7 +21,8 @@
   dt { font-weight: 600; color: #48484a; }
   dd { margin: 0; }
   .shots { display: grid; grid-template-columns: 2.17fr 1fr; gap: 12px; align-items: start; margin-top: 14px; }
-  .shots.one { grid-template-columns: repeat(3, 1fr); }
+  .shots.one { grid-template-columns: 1fr; }
+  .gos .go { padding: 10px 16px; margin-right: 6px; }
   img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #e5e5ea; background: #eee; }
   figure { margin: 0; }
   figcaption { font-size: 13px; color: #55555b; margin-top: 4px; }
@@ -38,8 +39,60 @@
 </head>
 <body>
 <main>
-  <h1>玻璃面板：三种结构</h1>
-  <p class="lead">都是玻璃的样子，差别在东西怎么摆。点「打开这一版」进去是能写的本子，面板开着时有一条黑色小条，可以随时换结构、换候选名字。截图里的字是示例。</p>
+  <h1>玻璃面板：上拉，和四种质感</h1>
+  <p class="lead">这一轮两件事。一是结构：打开先是一排（分栏），往上拉变成一屏。二是玻璃本身做了四种质感。点下面的按钮进去是能写的本子；面板开着时顶上有一条黑色小条，点「结构」「质感」「名」各换一个。截图里的字是示例。</p>
+
+  <div class="card">
+    <h3>上拉：先一排，往上拉成一屏</h3>
+    <p>打开是矮的一排：三个标签，模板横着滑。想全看，就把它拉高：九个模板和所有页摆在一屏里。</p>
+    <dl>
+      <dt>展开</dt><dd>三种办法都行：按住顶部的小横条往上拖；点一下小横条；点右下角的「展开全部」。</dd>
+      <dt>收回</dt><dd>往下拖一次回到一排，再拖一次收起；或点「收成一排」、点 ✕、点面板外面。</dd>
+      <dt>好处</dt><dd>平时面板矮，不挡字；要找页、要看全九个模板时才占大半屏。展开着换模板，回来还是展开的。</dd>
+      <dt>代价</dt><dd>一排和一屏的摆法不同（一排有标签，一屏没有），拉的那一下顶部会换一次内容；多了一个要学的手势，所以留了两个不用拖的办法。</dd>
+    </dl>
+    <p class="gos"><a class="go" href="a-paper.html?v=d&m=2">打开：清透</a><a class="go" href="a-paper.html?v=d&m=3">打开：液态</a><a class="go" href="a-paper.html?v=d&m=4">打开：烟色</a><a class="go alt" href="a-paper.html?v=d&m=1">打开：磨砂（上一轮的）</a></p>
+    <div class="shots">
+      <figure><img src="shots/d-desk-peek.jpg" alt="上拉，一排，电脑" loading="lazy" width="1440" height="900"><figcaption>电脑，一排</figcaption></figure>
+      <figure class="ph"><img src="shots/d-phone-peek.jpg" alt="上拉，一排，手机" loading="lazy" width="1170" height="1992"><figcaption>手机，一排</figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure><img src="shots/d-desk-full.jpg" alt="上拉，一屏，电脑" loading="lazy" width="1440" height="900"><figcaption>电脑，拉成一屏</figcaption></figure>
+      <figure class="ph"><img src="shots/d-phone-full.jpg" alt="上拉，一屏，手机" loading="lazy" width="1170" height="1992"><figcaption>手机，拉成一屏</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>四种质感</h2>
+  <div class="card">
+    <p>从左到右：磨砂、清透、液态、烟色。「最低对比度」是实测：九个模板、电脑和手机、一排和一屏，把面板上每一种字和它背后那块底都量了，取最差的一处；标准是不低于 4.5 比 1。</p>
+    <table>
+      <tr><th>磨砂</th><td>上一轮那版，九成不透明。最稳，也最不像玻璃。<br><small>最低对比度 5.1 比 1。</small></td></tr>
+      <tr><th>清透</th><td>透一半，顶上一道高光，边上有亮线。深色模板（画板）上自己换成深色玻璃、浅色字。<br><small>最低对比度 5.4 比 1。代价：底下是白纸时，和磨砂差得不多，玻璃感要底下有东西才显出来。</small></td></tr>
+      <tr><th>液态</th><td>外框几乎全透，只轻轻模糊，能看见底下的字和画；所有字放在白色小卡片上。<br><small>最低对比度 5.2 比 1。代价：层次多了一层（框套卡片）；框和卡片之间能看见底下的字，会有点花。</small></td></tr>
+      <tr><th>烟色</th><td>深色玻璃，浅色字，哪个模板上都一样。<br><small>最低对比度 5.2 比 1。代价：在浅色的纸上是一块深色，最抢眼；为了白纸上浅色字够清楚，它其实只透三成，玻璃感最弱。</small></td></tr>
+    </table>
+    <div class="shots one">
+      <figure><img src="shots/mats-light-peek.jpg" alt="四种质感，手机，一排" loading="lazy" width="2358" height="996"><figcaption>浅色模板（纸），一排</figcaption></figure>
+      <figure><img src="shots/mats-light-full.jpg" alt="四种质感，手机，一屏" loading="lazy" width="2358" height="996"><figcaption>浅色模板（纸），拉成一屏</figcaption></figure>
+      <figure><img src="shots/mats-dark-full.jpg" alt="四种质感，手机，深色模板" loading="lazy" width="2358" height="996"><figcaption>深色模板（画板），拉成一屏</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>手机上请试这几件</h2>
+  <div class="card">
+    <ol>
+      <li>按住面板顶部的小横条往上拖：跟不跟手，松手后停得稳不稳。</li>
+      <li>展开后往下拖一次：应该回到一排，不是直接关掉；再拖一次才收起。</li>
+      <li>小横条点一下、右下角「展开全部」点一下，和拖是一个结果。</li>
+      <li>展开着换一个模板：回来应该还是展开的。</li>
+      <li>四种质感各看一眼：换到「画板」（深色）和「长卷」（有水墨）再看，字清不清楚，卡不卡。</li>
+      <li>写几个字，键盘还开着时点左上角按钮：键盘收了吗？面板完整吗？</li>
+    </ol>
+    <p class="dim">这里和正式的试用版共用同一份字：在这里删页、换模板都是真的。</p>
+  </div>
+
+  <h2>上一轮的三种结构（对照）</h2>
+  <p class="lead">小条上点「结构」也能换到这三种。</p>
 
   <div class="card">
     <h3>A 分栏</h3>
@@ -83,7 +136,7 @@
     </div>
   </div>
 
-  <h2>三版都改了的地方</h2>
+  <h2>上一轮改了的地方（这一轮都留着）</h2>
   <div class="card">
     <ol>
       <li>左上角的「本」换成写着当前模板名的按钮（比如「纸 ⌄」），不用猜它是什么。</li>
@@ -110,18 +163,7 @@
     <p class="dim" style="margin-top:12px">查过、不建议用：落笔（同名写作工具）、见字（同名日记应用）、写着玩、乱写（都有同名应用）、字里（有个很像的应用叫「字里有田」）、纸上（一堆游戏）。商标都没查成，公开收费前要人工查。</p>
   </div>
 
-  <h2>手机上请试这几件</h2>
-  <div class="card">
-    <ol>
-      <li>写几个字，键盘还开着时点左上角按钮：键盘收了吗？面板完整吗？</li>
-      <li>A 分栏：模板横滑顺不顺；按住面板顶部的小横条往下拖，能不能收起。</li>
-      <li>换一个模板：面板应该还开着；点上面空白处收起。</li>
-      <li>面板底边有没有被浏览器底部的工具栏挡住。</li>
-      <li>「笔」模板：左上角按钮有没有压到日期。</li>
-    </ol>
-    <p class="dim">这里和正式的试用版共用同一份字：在这里删页、换模板都是真的。</p>
-    <a class="go alt" href="skins/a-paper.html?skin=3">上一轮的五种样式（暗场、版式、玻璃、波普）</a>
-  </div>
+  <p><a class="go alt" href="skins/a-paper.html?skin=3">更早一轮的五种样式（暗场、版式、玻璃、波普）</a></p>
 </main>
 </body>
 </html>

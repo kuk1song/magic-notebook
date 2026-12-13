@@ -24,12 +24,28 @@
   img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 5px; background: #e6dfd3; }
   b { display: block; margin: 9px 4px 0; font: 600 16px/1.4 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .08em; }
   span { display: block; margin: 2px 4px 0; font-size: 13px; color: #6f665e; }
+body { min-height: 100vh; color: #1d1d1f;
+  background: radial-gradient(1100px 560px at 12% -8%, #dbe6ff, transparent 62%), radial-gradient(900px 560px at 100% 0%, #ffe1ef, transparent 58%), #f5f5f7; }
+main { max-width: 1120px; padding: 80px 32px 96px; }
+h1 { font: 700 42px/1.15 -apple-system, "PingFang SC", sans-serif; letter-spacing: -.02em; margin-bottom: 10px; }
+p { color: #6e6e73; font-size: 16px; margin-bottom: 40px; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+a { padding: 0; border: 1px solid rgba(255,255,255,.85); border-radius: 24px; overflow: hidden; background: rgba(255,255,255,.68);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.07);
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s; }
+a:hover, a:focus-visible { background: #fff; border-color: #fff; transform: translateY(-5px); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 22px 50px rgba(0,0,0,.14); }
+a:focus-visible { box-shadow: 0 0 0 3px #0a84ff; }
+img { border-radius: 0; background: #e9e9ee; }
+b { margin: 14px 18px 0; font: 600 17px/1.4 -apple-system, "PingFang SC", sans-serif; letter-spacing: 0; }
+span { margin: 2px 18px 18px; font-size: 13px; color: #6e6e73; }
+@media (max-width: 700px) { main { padding: 48px 16px 64px; } h1 { font-size: 32px; } p { font-size: 14.5px; margin-bottom: 28px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 12px; } a { border-radius: 18px; } b { margin: 9px 12px 11px; font-size: 15px; } span { display: none; } }
 </style>
 </head>
 <body>
 <main>
   <h1>魔法笔记本</h1>
-  <p>选一种样子开始写。字只有一份，之后随时点左上角的「本」换样子，写过的字都在。</p>
+  <p>选一种样子开始写。字只有一份，之后随时点左上角的按钮换样子，写过的字都在。</p>
   <div class="grid">
     <a href="a-paper.html"><img src="thumbs/a.jpg" alt=""><b>纸</b><span>白纸上写，句子写完页边晕开颜料</span></a>
     <a href="b-canvas.html"><img src="thumbs/b.jpg" alt=""><b>画板</b><span>深色画板，一句话散成粒子再聚成一个东西</span></a>

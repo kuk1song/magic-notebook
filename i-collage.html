@@ -10,6 +10,7 @@
   body { font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; color: var(--ink); min-height: 100vh; overflow-x: hidden; }
   #board { position: relative; margin: 0 auto; }
   #date { position: absolute; left: 0; top: 38px; font-size: 13px; letter-spacing: .5em; color: var(--mute); user-select: none; }
+  @media (max-width: 1300px) { #date { top: 50px; } }   /* 窄屏上往下挪一点,不钻到左上角按钮底下 */
   .grp { position: absolute; }
   .grp canvas, .strip { position: absolute; display: block; }
   .strip .tx { position: absolute; font: 17px/27px "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; color: #2f2a25;

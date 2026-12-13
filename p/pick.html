@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魔法笔记本</title>
+<script src="store.js"></script>
+<script>
+  // 用过就直接进上次的模板;第一次才看到下面这页
+  (function () {
+    var ok = ['a-paper', 'b-canvas', 'c-type', 'd-scroll', 'e-vine', 'f-sound', 'g-develop', 'h-brush', 'i-collage'];
+    var t = Book.lastTpl();
+    if (ok.indexOf(t) >= 0 && false) location.replace(t + '.html')   /* 原型里这页叫 pick.html,不会自动跳 */;
+  })();
+</script>
+<style>
+  body { margin: 0; background: #f7f3ec; color: #2a2420; font: 400 15px/1.7 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 28px 72px; }
+  h1 { font: 600 26px/1.3 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .1em; margin: 0 0 8px; }
+  p { margin: 0 0 28px; color: #6f665e; max-width: 40em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  a { display: block; color: inherit; text-decoration: none; border-radius: 8px; padding: 6px 6px 10px; border: 1px solid transparent; }
+  a:hover, a:focus-visible { background: #efe8dc; border-color: #d8cdbd; outline: none; }
+  img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 5px; background: #e6dfd3; }
+  b { display: block; margin: 9px 4px 0; font: 600 16px/1.4 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .08em; }
+  span { display: block; margin: 2px 4px 0; font-size: 13px; color: #6f665e; }
+body { min-height: 100vh; color: #1d1d1f;
+  background: radial-gradient(1100px 560px at 12% -8%, #dbe6ff, transparent 62%), radial-gradient(900px 560px at 100% 0%, #ffe1ef, transparent 58%), #f5f5f7; }
+main { max-width: 1120px; padding: 80px 32px 96px; }
+h1 { font: 700 42px/1.15 -apple-system, "PingFang SC", sans-serif; letter-spacing: -.02em; margin-bottom: 10px; }
+p { color: #6e6e73; font-size: 16px; margin-bottom: 40px; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+a { padding: 0; border: 1px solid rgba(255,255,255,.85); border-radius: 24px; overflow: hidden; background: rgba(255,255,255,.68);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.07);
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s; }
+a:hover, a:focus-visible { background: #fff; border-color: #fff; transform: translateY(-5px); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 22px 50px rgba(0,0,0,.14); }
+a:focus-visible { box-shadow: 0 0 0 3px #0a84ff; }
+img { border-radius: 0; background: #e9e9ee; }
+b { margin: 14px 18px 0; font: 600 17px/1.4 -apple-system, "PingFang SC", sans-serif; letter-spacing: 0; }
+span { margin: 2px 18px 18px; font-size: 13px; color: #6e6e73; }
+@media (max-width: 700px) { main { padding: 48px 16px 64px; } h1 { font-size: 32px; } p { font-size: 14.5px; margin-bottom: 28px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 12px; } a { border-radius: 18px; } b { margin: 9px 12px 11px; font-size: 15px; } span { display: none; } }
+  #pbar { position: fixed; right: 10px; top: 10px; z-index: 9; padding: 3px; border-radius: 999px; background: #1b1b1d; box-shadow: 0 4px 18px rgba(0,0,0,.3); font: 500 12px/1 -apple-system, "PingFang SC", sans-serif; white-space: nowrap; display: flex; }
+  #pbar button, #pbar a { font: inherit; color: #c4c4c6; background: none; border: 0; border-radius: 999px; padding: 8px 10px; margin: 0; cursor: pointer; text-decoration: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
+  #pbar #nm { color: #ffd60a; }
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<main>
+  <h1 id="h1"></h1>
+  <p>选一种样子开始写。字只有一份，之后随时点左上角的按钮换样子，写过的字都在。</p>
+  <div class="grid">
+    <a href="a-paper.html"><img src="thumbs/a.jpg" alt=""><b>纸</b><span>白纸上写，句子写完页边晕开颜料</span></a>
+    <a href="b-canvas.html"><img src="thumbs/b.jpg" alt=""><b>画板</b><span>深色画板，一句话散成粒子再聚成一个东西</span></a>
+    <a href="c-type.html"><img src="thumbs/c.jpg" alt=""><b>活字</b><span>写完一句，字自己动起来排成形</span></a>
+    <a href="d-scroll.html"><img src="thumbs/d.jpg" alt=""><b>长卷</b><span>每句长出一段水墨山水</span></a>
+    <a href="e-vine.html"><img src="thumbs/e.jpg" alt=""><b>藤</b><span>字沿着茎生长，句末开花</span></a>
+    <a href="f-sound.html"><img src="thumbs/f.jpg" alt=""><b>声</b><span>每个字一个音，一句一条八音盒纸带</span></a>
+    <a href="g-develop.html"><img src="thumbs/g.jpg" alt=""><b>显影</b><span>写时是白纸，⌘ + 回车印成一张卡片</span></a>
+    <a href="h-brush.html"><img src="thumbs/h.jpg" alt=""><b>笔</b><span>一支笔跟着打字的快慢画</span></a>
+    <a href="i-collage.html"><img src="thumbs/i.jpg" alt=""><b>剪纸</b><span>每句一张纸条，落下几片剪纸</span></a>
+  </div>
+</main>
+<div id="pbar"><button id="nm" type="button" title="换一个候选名字"></button><a href="index.html">对比页</a></div>
+<script>
+  // 原型:换候选名字
+  (function () {
+    var NAMES = ['闲笔', '有形', '墨戏', '生花'], i = 0; try { i = +localStorage.getItem('mnproto:name') || 0; } catch (e) {}
+    function set(n) { i = ((n % NAMES.length) + NAMES.length) % NAMES.length; try { localStorage.setItem('mnproto:name', String(i)); } catch (e) {}
+      document.getElementById('h1').textContent = NAMES[i]; document.title = NAMES[i]; document.getElementById('nm').textContent = '名：' + NAMES[i]; }
+    document.getElementById('nm').addEventListener('click', function () { set(i + 1); }); set(i);
+  })();
+</script>
+</body>
+</html>

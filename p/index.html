@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>玻璃面板 · 三种结构</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f5f7; color: #1d1d1f; font: 400 16px/1.65 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 72px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.01em; }
+  h2 { font-size: 21px; line-height: 1.3; margin: 44px 0 12px; }
+  h3 { font-size: 19px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .lead { color: #48484a; max-width: 44em; }
+  .card { background: #fff; border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); }
+  .go { display: inline-block; margin: 6px 10px 6px 0; padding: 11px 20px; border-radius: 999px; background: #0071e3; color: #fff; font-weight: 600; text-decoration: none; }
+  .go.alt { background: #e8e8ed; color: #1d1d1f; }
+  dl { display: grid; grid-template-columns: 3.2em 1fr; gap: 6px 12px; margin: 10px 0 14px; }
+  dt { font-weight: 600; color: #48484a; }
+  dd { margin: 0; }
+  .shots { display: grid; grid-template-columns: 2.17fr 1fr; gap: 12px; align-items: start; margin-top: 14px; }
+  .shots.one { grid-template-columns: repeat(3, 1fr); }
+  img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #e5e5ea; background: #eee; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: #55555b; margin-top: 4px; }
+  ul, ol { margin: 0 0 12px; padding-left: 1.3em; }
+  li { margin: 5px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-top: 1px solid #e5e5ea; }
+  th { white-space: nowrap; font-size: 17px; }
+  small, .dim { color: #55555b; font-size: 14px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #e3f4e6; color: #17602a; white-space: nowrap; }
+  .tag.w { background: #fff0d6; color: #8a4b00; }
+  @media (max-width: 640px) { main { padding: 26px 14px 56px; } h1 { font-size: 25px; } .card { padding: 16px; border-radius: 16px; } .shots { grid-template-columns: 1fr; } .shots .ph { max-width: 240px; } th { display: block; border-top: 1px solid #e5e5ea; padding-bottom: 0; } td { display: block; border-top: 0; padding-top: 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>玻璃面板：三种结构</h1>
+  <p class="lead">都是玻璃的样子，差别在东西怎么摆。点「打开这一版」进去是能写的本子，面板开着时有一条黑色小条，可以随时换结构、换候选名字。截图里的字是示例。</p>
+
+  <div class="card">
+    <h3>A 分栏</h3>
+    <p>一次只看一件事。打开先是模板（一条横滑的大图），「页」和「导出·备份」各占一个标签。</p>
+    <dl>
+      <dt>好处</dt><dd>面板最矮，换模板时上面的字看得最全；换完面板不关，可以连着试几个。</dd>
+      <dt>代价</dt><dd>一次只看到四个多模板（手机上两个半），其余要横滑，或点右下角「全部 9 个」展开；翻页要多点一下标签。</dd>
+    </dl>
+    <a class="go" href="a-paper.html?v=a">打开这一版</a>
+    <div class="shots">
+      <figure><img src="shots/a-desk.jpg" alt="分栏，电脑" loading="lazy" width="1440" height="900"><figcaption>电脑</figcaption></figure>
+      <figure class="ph"><img src="shots/a-phone.jpg" alt="分栏，手机" loading="lazy" width="1170" height="1992"><figcaption>手机</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>B 一屏</h3>
+    <p>左边九个模板全摆出来，右边是页。导出和备份收进右上角的「⋯」。</p>
+    <dl>
+      <dt>好处</dt><dd>模板和页都不用找、不用滑，一眼全在。</dd>
+      <dt>代价</dt><dd>面板最大：电脑上盖住下半屏，手机上盖住大半屏；导出藏了一层（没备份时「⋯」上有个橙点提醒）。</dd>
+    </dl>
+    <a class="go" href="a-paper.html?v=b">打开这一版</a>
+    <div class="shots">
+      <figure><img src="shots/b-desk.jpg" alt="一屏，电脑" loading="lazy" width="1440" height="900"><figcaption>电脑</figcaption></figure>
+      <figure class="ph"><img src="shots/b-phone.jpg" alt="一屏，手机" loading="lazy" width="1170" height="1992"><figcaption>手机</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>C 贴边</h3>
+    <p>从左上角按钮下面展开一张窄卡片：九个模板、页，底部一行「导出和备份」点开才展开。</p>
+    <dl>
+      <dt>好处</dt><dd>面板就在按钮旁边，鼠标不用横穿屏幕；手机上面板在屏幕上半，键盘挡不到。</dd>
+      <dt>代价</dt><dd>模板图最小；会盖住正文开头的左上角；手机上要伸手到屏幕上方；不再是从底部浮起的样子。</dd>
+    </dl>
+    <a class="go" href="a-paper.html?v=c">打开这一版</a>
+    <div class="shots">
+      <figure><img src="shots/c-desk.jpg" alt="贴边，电脑" loading="lazy" width="1440" height="900"><figcaption>电脑</figcaption></figure>
+      <figure class="ph"><img src="shots/c-phone.jpg" alt="贴边，手机" loading="lazy" width="1170" height="1992"><figcaption>手机</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>三版都改了的地方</h2>
+  <div class="card">
+    <ol>
+      <li>左上角的「本」换成写着当前模板名的按钮（比如「纸 ⌄」），不用猜它是什么。</li>
+      <li>正在用的模板有蓝圈加对勾；模板的一句话说明默认就显示，不用鼠标悬停，手机上也看得到。</li>
+      <li>换完模板面板不关，可以接着试下一个；直接打字，面板自己收起。</li>
+      <li>「收起（Esc）」换成 ✕；手机上还能按住面板顶部往下拖收起（A、B）。</li>
+      <li>页：第一行字在上，时间在下，写成「今天 14:38」；「新的一页」灰着时旁边写原因。</li>
+      <li>导出和备份：去掉 .md、.json，每项下面一句话说它干什么；「从备份并入」改叫「导入备份」。</li>
+      <li>有字、又一周没备份时，出一个小橙点提醒。</li>
+      <li>手机：点按钮先收键盘；键盘弹着时面板停在键盘上面；能点的地方都不小于 44 像素。</li>
+      <li>面板底色调到九成不透明，深色模板上实测文字对比度最低 5.1 比 1（标准是 4.5 比 1）。</li>
+    </ol>
+  </div>
+
+  <h2>名字</h2>
+  <div class="card">
+    <p>小条上黄色的「名：…」点一下换一个。名字出现在选模板页的大标题、浏览器标签和导出的文件名里。<a href="pick.html">看选模板页</a></p>
+    <table>
+      <tr><th>闲笔</th><td>随手写的几笔。<span class="tag">没撞名</span><br><small>苹果商店中国区（手机、平板、电脑）和网页上都没找到同名产品。</small></td></tr>
+      <tr><th>有形</th><td>字有了形状。<span class="tag">没撞名</span><br><small>没有产品拿它当名字；偏抽象。</small></td></tr>
+      <tr><th>墨戏</th><td>拿笔墨玩。<span class="tag">没撞名</span><br><small>没找到同名产品；容易让人以为只有水墨一种样子。</small></td></tr>
+      <tr><th>生花</th><td>妙笔生花。<span class="tag w">挤</span><br><small>已有「剪纸生花」「妙笔生花」等几个同类应用。</small></td></tr>
+    </table>
+    <p class="dim" style="margin-top:12px">查过、不建议用：落笔（同名写作工具）、见字（同名日记应用）、写着玩、乱写（都有同名应用）、字里（有个很像的应用叫「字里有田」）、纸上（一堆游戏）。商标都没查成，公开收费前要人工查。</p>
+  </div>
+
+  <h2>手机上请试这几件</h2>
+  <div class="card">
+    <ol>
+      <li>写几个字，键盘还开着时点左上角按钮：键盘收了吗？面板完整吗？</li>
+      <li>A 分栏：模板横滑顺不顺；按住面板顶部的小横条往下拖，能不能收起。</li>
+      <li>换一个模板：面板应该还开着；点上面空白处收起。</li>
+      <li>面板底边有没有被浏览器底部的工具栏挡住。</li>
+      <li>「笔」模板：左上角按钮有没有压到日期。</li>
+    </ol>
+    <p class="dim">这里和正式的试用版共用同一份字：在这里删页、换模板都是真的。</p>
+    <a class="go alt" href="skins/a-paper.html?skin=3">上一轮的五种样式（暗场、版式、玻璃、波普）</a>
+  </div>
+</main>
+</body>
+</html>

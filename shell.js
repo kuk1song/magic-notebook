@@ -1,5 +1,5 @@
 /* 闲笔:外壳。每个模板页都载入它。左上角一个写着模板名的按钮,点开是底部浮起的玻璃面板:
-   先是一排(模板 / 页 / 导出·备份三个标签),往上拉、点小横条或点「展开全部」变成一屏。
+   先是一排(模板 / 页 / 导出·备份三个标签),往上拉或点小横条变成一屏。
    样子和交互定自原型 proto-1213-glass(结构「上拉」、质感「液态」,2026-12-14 选定;原型已打包,见 README)。
    ?demo=1(截图用)时不出现。 */
 (function () {
@@ -100,7 +100,6 @@
       #tabs { padding: 2px; }
       #new { min-height: 44px; }
       :host([data-v="b"]) #grab::after { inset: -10px -36px -34px; }      /* 一屏:小横条下面那块空白也算它,好点 */
-      #allBtn { min-height: 32px; } #allBtn::after { content: ''; position: absolute; inset: -6px 0; }
     }
     /* 一排和一屏互换时,里面的东西淡入 */
     :host(.swap) #scroll, :host(.swap) header > :not(#grab) { animation: swapin .26s ease both; }
@@ -132,12 +131,10 @@
     :host([data-v="a"]) .grid { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -12px; padding: 10px 12px 12px; }
     :host([data-v="a"]) .grid::-webkit-scrollbar { display: none; }
     :host([data-v="a"]) .t { flex: 0 0 168px; scroll-snap-align: center; border-radius: 17px; }
-    #tiprow { display: flex; align-items: center; gap: 12px; margin: 9px 2px 0; min-height: 24.75px; }      /* 和「展开全部」一样高:一屏里按钮不在,这行也不变矮 */
+    #tiprow { display: flex; align-items: center; margin: 9px 2px 0; min-height: 24.75px; }      /* 高度是原来「展开全部」按钮的高(2026-12-14 去掉),留着让面板大小不变 */
     #tip { flex: 1; min-width: 0; font-size: 13px; color: var(--ink2); }
-    #allBtn { flex: none; position: relative; padding: 3px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--acct); white-space: nowrap; }
     #tip b { font-weight: 600; color: var(--ink); margin-right: 7px; }
     :host([data-v="a"]) #tiprow { margin-top: 0; }
-    :host([data-v="b"]) #allBtn { display: none; }      /* 一屏里不放「收回」的字:点小横条或往下拖就收回 */
     @media (pointer: coarse) { #tiprow { min-height: 32px; } }
 
     /* 页 */
@@ -222,7 +219,7 @@
       <section id="sT">
         <h2>主题<small>换主题，字不变</small></h2>
         <div class="grid" id="grid"></div>
-        <div id="tiprow"><div id="tip"></div><button id="allBtn" type="button">展开全部</button></div>
+        <div id="tiprow"><div id="tip"></div></div>
       </section>
       <section id="sP">
         <div class="hd"><h2>笔记</h2><span id="newHint"></span><button id="new" type="button">＋ 新建笔记</button></div>
@@ -278,7 +275,7 @@
   }
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } addEventListener('resize', fit); fit();
 
-  // 面板顶部能拖:往上拖成一屏,往下拖收回一排,再往下拖收起;点小横条、点「展开全部」也行
+  // 面板顶部能拖:往上拖成一屏,往下拖收回一排,再往下拖收起;点小横条也行
   let drag = null; const head = $('head'), panel = $('panel');
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   function swapFade() { host.classList.remove('swap'); void panel.offsetHeight; host.classList.add('swap'); }
@@ -330,9 +327,6 @@
   head.addEventListener('pointerup', dragEnd); head.addEventListener('pointercancel', dragEnd);
   $('grab').addEventListener('click', e => { if (e.detail === 0) setUp(!isUp()); });      // 键盘(回车、空格)
 
-  $('allBtn').addEventListener('click', () => {      // 展开后这个按钮就不在了:键盘焦点交给小横条
-    const had = root.activeElement === $('allBtn'); setUp(true); if (had) $('grab').focus({ preventScroll: true });
-  });
   function centerCur() { const g = $('grid'), c = g.querySelector('[aria-current="true"]'); if (c && g.scrollWidth > g.clientWidth) g.scrollLeft = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2; }
   $('grid').addEventListener('wheel', e => { const g = e.currentTarget; if (g.scrollWidth > g.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { g.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 

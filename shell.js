@@ -98,7 +98,8 @@
       header { padding-top: 24px; min-height: 68px; }
       #tabs button { min-height: 40px; padding: 0 13px; }
       #tabs { padding: 2px; }
-      #new, .x { min-height: 44px; }
+      #new { min-height: 44px; }
+      :host([data-v="b"]) #grab::after { inset: -10px -36px -34px; }      /* 一屏:小横条下面那块空白也算它,好点 */
       #allBtn { min-height: 32px; } #allBtn::after { content: ''; position: absolute; inset: -6px 0; }
     }
     /* 一排和一屏互换时,里面的东西淡入 */
@@ -131,11 +132,13 @@
     :host([data-v="a"]) .grid { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -12px; padding: 10px 12px 12px; }
     :host([data-v="a"]) .grid::-webkit-scrollbar { display: none; }
     :host([data-v="a"]) .t { flex: 0 0 168px; scroll-snap-align: center; border-radius: 17px; }
-    #tiprow { display: flex; align-items: center; gap: 12px; margin: 9px 2px 0; min-height: 24px; }
+    #tiprow { display: flex; align-items: center; gap: 12px; margin: 9px 2px 0; min-height: 24.75px; }      /* 和「展开全部」一样高:一屏里按钮不在,这行也不变矮 */
     #tip { flex: 1; min-width: 0; font-size: 13px; color: var(--ink2); }
     #allBtn { flex: none; position: relative; padding: 3px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--acct); white-space: nowrap; }
     #tip b { font-weight: 600; color: var(--ink); margin-right: 7px; }
     :host([data-v="a"]) #tiprow { margin-top: 0; }
+    :host([data-v="b"]) #allBtn { display: none; }      /* 一屏里不放「收回」的字:点小横条或往下拖就收回 */
+    @media (pointer: coarse) { #tiprow { min-height: 32px; } }
 
     /* 页 */
     .hd { display: flex; align-items: center; gap: 10px; min-height: 40px; }
@@ -153,6 +156,7 @@
     .pg i { display: block; font-style: normal; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
     .pg i em { font-style: normal; font-weight: 600; color: var(--acct); }
     .x { flex: none; min-width: 44px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; color: var(--ink3); }
+    @media (pointer: coarse) { .x { min-height: 44px; } }
     @media (hover: hover) { .row:not([aria-current="true"]):hover { background: rgba(0,0,0,.045); } .x:hover { color: var(--danger); } }
     #trashBox h2 { margin-top: 18px; }
 
@@ -199,7 +203,7 @@
   <div id="veil"></div>
   <div id="panel" role="dialog" aria-label="换模板、翻页、导出">
     <header id="head">
-      <button id="grab" type="button" aria-expanded="false" aria-label="展开全部，或收成一排"></button>
+      <button id="grab" type="button" aria-expanded="false" aria-label="展开全部"></button>
       <b id="brand">${BRAND}</b>
       <div id="tabs" role="tablist" aria-label="分栏">
         <button type="button" role="tab" data-tab="t">模板</button>
@@ -213,7 +217,7 @@
       <section id="sT">
         <h2>模板<small>换了字还在</small></h2>
         <div class="grid" id="grid"></div>
-        <div id="tiprow"><div id="tip"></div><button id="allBtn" type="button" aria-expanded="false"></button></div>
+        <div id="tiprow"><div id="tip"></div><button id="allBtn" type="button">展开全部</button></div>
       </section>
       <section id="sP">
         <div class="hd"><h2>页</h2><span id="newHint"></span><button id="new" type="button">＋ 新的一页</button></div>
@@ -278,8 +282,7 @@
     panel.style.transition = 'height .32s cubic-bezier(.2,.8,.2,1)'; panel.style.height = to + 'px';
     morphT = setTimeout(() => { panel.style.transition = ''; panel.style.height = ''; }, 360);
   }
-  function labelAll() { const up = isUp(), b = $('allBtn'); b.textContent = up ? '收成一排' : '展开全部'; b.setAttribute('aria-expanded', String(up)); $('grab').setAttribute('aria-expanded', String(up)); }
-  function commitUp(v) { host.dataset.v = v ? 'b' : 'a'; ss.set('mn:up', v ? '1' : ''); setMore(false); labelAll(); if (!v) centerCur(); }
+  function commitUp(v) { host.dataset.v = v ? 'b' : 'a'; ss.set('mn:up', v ? '1' : ''); setMore(false); $('grab').setAttribute('aria-expanded', String(v)); if (!v) centerCur(); }
   function setUp(v, anim) {       // 一排(分栏) ↔ 一屏
     if (v === isUp()) return;
     clearTimeout(morphT); panel.style.transition = ''; panel.style.height = '';
@@ -322,7 +325,9 @@
   head.addEventListener('pointerup', dragEnd); head.addEventListener('pointercancel', dragEnd);
   $('grab').addEventListener('click', e => { if (e.detail === 0) setUp(!isUp()); });      // 键盘(回车、空格)
 
-  $('allBtn').addEventListener('click', () => setUp(!isUp()));
+  $('allBtn').addEventListener('click', () => {      // 展开后这个按钮就不在了:键盘焦点交给小横条
+    const had = root.activeElement === $('allBtn'); setUp(true); if (had) $('grab').focus({ preventScroll: true });
+  });
   function centerCur() { const g = $('grid'), c = g.querySelector('[aria-current="true"]'); if (c && g.scrollWidth > g.clientWidth) g.scrollLeft = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2; }
   $('grid').addEventListener('wheel', e => { const g = e.currentTarget; if (g.scrollWidth > g.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { g.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 
@@ -418,7 +423,7 @@
   (document.body || document.documentElement).appendChild(host);
   window.__shell = { show, root, setUp };
 
-  host.dataset.v = ss.get('mn:up') === '1' ? 'b' : 'a'; labelAll(); setTab(ss.get('mn:tab') || 't');      // 这个标签页里上次是一排还是一屏、在哪个标签
+  host.dataset.v = ss.get('mn:up') === '1' ? 'b' : 'a'; $('grab').setAttribute('aria-expanded', String(isUp())); setTab(ss.get('mn:tab') || 't');      // 这个标签页里上次是一排还是一屏、在哪个标签
   if (me) document.title = me[1] + ' · ' + BRAND;
   if (ss.get('mn:reopen') === '1') { ss.del('mn:reopen'); show(true); }      // 刚换完模板:面板接着开
 })();

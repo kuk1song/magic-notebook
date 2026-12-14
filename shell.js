@@ -22,7 +22,7 @@
   // 别的标签页改了这一页或翻了页:这个标签页停止写入并重新载入,免得旧内容盖掉新内容
   addEventListener('storage', e => { if (e.key === B.pageKey() || e.key === 'mn:cur') { B.freeze(); location.reload(); } });
 
-  const BRAND = '魔法笔记本';      // 名字只写在这里和 index.html
+  const BRAND = '魔法笔记本';      // 名字只写在这里和 index.html。界面上叫「主题」「笔记」(2026-12-14 定),代码里仍叫模板(tpl)、页(page)
   const ICON = {
     down: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
@@ -198,16 +198,16 @@
     #warn.on { display: block; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
-  <button id="open" type="button" aria-haspopup="dialog" aria-expanded="false" title="换模板、翻页、导出"><span id="openName"></span>${ICON.down}</button>
+  <button id="open" type="button" aria-haspopup="dialog" aria-expanded="false" title="换主题、看笔记、导出"><span id="openName"></span>${ICON.down}</button>
   <div id="warn" role="alert"></div>
   <div id="veil"></div>
-  <div id="panel" role="dialog" aria-label="换模板、翻页、导出">
+  <div id="panel" role="dialog" aria-label="换主题、看笔记、导出">
     <header id="head">
       <button id="grab" type="button" aria-expanded="false" aria-label="展开全部"></button>
       <b id="brand">${BRAND}</b>
       <div id="tabs" role="tablist" aria-label="分栏">
-        <button type="button" role="tab" data-tab="t">模板</button>
-        <button type="button" role="tab" data-tab="p">页<small id="pc"></small></button>
+        <button type="button" role="tab" data-tab="t">主题</button>
+        <button type="button" role="tab" data-tab="p">笔记<small id="pc"></small></button>
         <button type="button" role="tab" data-tab="k">导出·备份<i class="dot"></i></button>
       </div>
       <button class="ic" id="more" type="button" aria-label="导出和备份" aria-expanded="false" title="导出和备份">${ICON.dots}<i class="dot"></i></button>
@@ -215,20 +215,20 @@
     </header>
     <div id="scroll">
       <section id="sT">
-        <h2>模板<small>换了字还在</small></h2>
+        <h2>主题<small>换主题，字不变</small></h2>
         <div class="grid" id="grid"></div>
         <div id="tiprow"><div id="tip"></div><button id="allBtn" type="button">展开全部</button></div>
       </section>
       <section id="sP">
-        <div class="hd"><h2>页</h2><span id="newHint"></span><button id="new" type="button">＋ 新的一页</button></div>
+        <div class="hd"><h2>笔记</h2><span id="newHint"></span><button id="new" type="button">＋ 新建笔记</button></div>
         <div id="pages"></div>
         <div id="trashBox"></div>
       </section>
     </div>
     <section id="sK">
-      <button class="k" id="md" type="button"><b>导出全部文字</b><i>所有页合成一个文档，拿去别处用</i></button>
+      <button class="k" id="md" type="button"><b>导出全部文字</b><i>所有笔记合成一个文档，拿去别处用</i></button>
       <button class="k" id="bk" type="button"><b>下载备份</b><i>存成一个文件，换浏览器、换手机时用</i></button>
-      <button class="k" id="rs" type="button"><b>导入备份</b><i>把备份里的页加回来；同一页留较新的那份</i></button>
+      <button class="k" id="rs" type="button"><b>导入备份</b><i>把备份里的笔记加回来；同一条留较新的那份</i></button>
       <input type="file" id="file" accept=".json,application/json">
       <div class="note" id="bkNote"></div>
     </section>
@@ -363,16 +363,16 @@
     const cur = B.id, all = B.list(), box = $('pages'); box.textContent = '';
     const curPage = all.find(p => p.id === cur);
     $('new').disabled = !curPage || !curPage.t.trim();
-    $('newHint').textContent = $('new').disabled ? '这一页还空着' : '';
+    $('newHint').textContent = $('new').disabled ? '这条还空着' : '';
     $('pc').textContent = all.length > 1 ? String(all.length) : '';
     for (const p of all) {
       const row = document.createElement('div'); row.className = 'row'; row.setAttribute('aria-current', String(p.id === cur));
       const b = document.createElement('button'); b.type = 'button'; b.className = 'pg';
       b.innerHTML = `<u>${esc(firstLine(p.t) || '（空白）')}</u><i>${p.id === cur ? '<em>正在写</em> · ' : ''}${esc(when(p.c))} · ${count(p.t)} 字</i>`;
       b.addEventListener('click', () => { if (p.id === cur) return show(false); flush(); if (B.open(p.id)) location.reload(); });   // open 之后这个页面不再写
-      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '删';
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '删除';
       x.addEventListener('click', () => {
-        if (!x.dataset.arm) { x.dataset.arm = 1; x.textContent = '再点一下'; setTimeout(() => { delete x.dataset.arm; x.textContent = '删'; }, 2600); return; }
+        if (!x.dataset.arm) { x.dataset.arm = 1; x.textContent = '确认删除'; setTimeout(() => { delete x.dataset.arm; x.textContent = '删除'; }, 2600); return; }
         if (!B.remove(p.id)) { x.textContent = '没删成'; return; }
         if (p.id === cur) { ss.set('mn:reopen', '1'); location.reload(); } else render();
       });
@@ -380,12 +380,12 @@
     }
     const tr = B.trash(), tb = $('trashBox'); tb.textContent = '';
     if (tr.length) {
-      const h = document.createElement('h2'); h.style.display = 'flex'; h.textContent = '最近删除（留 30 页）'; tb.appendChild(h);
+      const h = document.createElement('h2'); h.style.display = 'flex'; h.textContent = '最近删除（最多留 30 条）'; tb.appendChild(h);
       for (const p of tr) {
         const row = document.createElement('div'); row.className = 'row';
         const d = document.createElement('div'); d.className = 'pg';
         d.innerHTML = `<u>${esc(firstLine(p.t))}</u><i>${esc(when(p.c))} · ${count(p.t)} 字</i>`;
-        const r = document.createElement('button'); r.type = 'button'; r.className = 'x'; r.textContent = '放回';
+        const r = document.createElement('button'); r.type = 'button'; r.className = 'x'; r.textContent = '恢复';
         r.addEventListener('click', () => { if (B.restore(p.id)) render(); });
         row.append(d, r); tb.appendChild(row);
       }
@@ -412,7 +412,7 @@
     flush(); const before = B.load().text;
     let n = -1; try { n = B.merge(JSON.parse(await f.text())); } catch (err) {}
     if (n > 0 && B.load().text !== before) { B.freeze(); location.reload(); return; }   // 正在写的这页被备份里更新的版本换掉了
-    $('bkNote').textContent = n < 0 ? '这个文件不是这里的备份。' : n === 0 ? '备份里的页这里都有了，没有改动。' : '加回了 ' + n + ' 页。';
+    $('bkNote').textContent = n < 0 ? '这个文件不是这里的备份。' : n === 0 ? '备份里的笔记这里都有了，没有改动。' : '加回了 ' + n + ' 条。';
     if (n > 0) { const keep = $('bkNote').textContent; render(); $('bkNote').textContent = keep; }
   });
 

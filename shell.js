@@ -1,4 +1,4 @@
-/* 魔法笔记本:外壳。每个模板页都载入它。左上角一个写着模板名的按钮,点开是底部浮起的玻璃面板:
+/* 闲笔:外壳。每个模板页都载入它。左上角一个写着模板名的按钮,点开是底部浮起的玻璃面板:
    先是一排(模板 / 页 / 导出·备份三个标签),往上拉、点小横条或点「展开全部」变成一屏。
    样子和交互定自 proto-1213-glass(结构「上拉」、质感「液态」,2026-12-14 选定)。
    ?demo=1(截图用)时不出现。 */
@@ -22,7 +22,7 @@
   // 别的标签页改了这一页或翻了页:这个标签页停止写入并重新载入,免得旧内容盖掉新内容
   addEventListener('storage', e => { if (e.key === B.pageKey() || e.key === 'mn:cur') { B.freeze(); location.reload(); } });
 
-  const BRAND = '魔法笔记本';      // 名字只写在这里和 index.html。界面上叫「主题」「笔记」(2026-12-14 定),代码里仍叫模板(tpl)、页(page)
+  const BRAND = '闲笔';            // 名字(2026-12-14 定,英文 Idle Pen)只写在这里和 index.html。界面上叫「主题」「笔记」(2026-12-14 定),代码里仍叫模板(tpl)、页(page)
   const ICON = {
     down: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',

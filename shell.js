@@ -1,6 +1,6 @@
 /* 闲笔:外壳。每个模板页都载入它。左上角一个写着模板名的按钮,点开是底部浮起的玻璃面板:
    先是一排(模板 / 页 / 导出·备份三个标签),往上拉、点小横条或点「展开全部」变成一屏。
-   样子和交互定自 proto-1213-glass(结构「上拉」、质感「液态」,2026-12-14 选定)。
+   样子和交互定自原型 proto-1213-glass(结构「上拉」、质感「液态」,2026-12-14 选定;原型已打包,见 README)。
    ?demo=1(截图用)时不出现。 */
 (function () {
   'use strict';
@@ -193,12 +193,17 @@
       :host([data-v="b"]) #sP { margin-top: 10px; }
     }
 
+    #hint { position: fixed; top: 13px; left: 0; height: 28px; padding: 0 11px; display: none; align-items: center; border-radius: 999px; background: rgba(20,20,22,.88); color: #fff;
+      font: 500 12.5px/1 -apple-system, "PingFang SC", sans-serif; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; opacity: 0; transition: opacity .35s; }
+    #hint::before { content: ''; position: absolute; left: -4px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+    #hint.on { display: flex; } #hint.in { opacity: 1; }
     #warn { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); max-width: 86vw; background: #a5321f; color: #fff;
       font: 500 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 8px 14px; border-radius: 6px; display: none; }
     #warn.on { display: block; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
   <button id="open" type="button" aria-haspopup="dialog" aria-expanded="false" title="换主题、看笔记、导出"><span id="openName"></span>${ICON.down}</button>
+  <div id="hint" role="status"></div>
   <div id="warn" role="alert"></div>
   <div id="veil"></div>
   <div id="panel" role="dialog" aria-label="换主题、看笔记、导出">
@@ -426,4 +431,18 @@
   host.dataset.v = ss.get('mn:up') === '1' ? 'b' : 'a'; $('grab').setAttribute('aria-expanded', String(isUp())); setTab(ss.get('mn:tab') || 't');      // 这个标签页里上次是一排还是一屏、在哪个标签
   if (me) document.title = me[1] + ' · ' + BRAND;
   if (ss.get('mn:reopen') === '1') { ss.del('mn:reopen'); show(true); }      // 刚换完模板:面板接着开
+  else if (!B.errs.length) hintOnce();
+
+  // 首次提示(2026-12-14 定):这个浏览器里第一次打开时在按钮旁出现一次,打字、点一下或 7 秒后消失。出现过记在 mn:hint;读不了存储就不出
+  function hintOnce() {
+    try { if (localStorage.getItem('mn:hint')) return; } catch (e) { return; }
+    const h = $('hint');
+    const off = () => { h.classList.remove('in'); removeEventListener('keydown', off, true); removeEventListener('pointerdown', off, true); setTimeout(() => h.classList.remove('on'), 400); };
+    requestAnimationFrame(() => {      // 页面真的画出来了才算出现过
+      try { localStorage.setItem('mn:hint', '1'); } catch (e) {}
+      h.textContent = '换主题、看笔记、导出都在这里'; h.style.left = Math.round($('open').getBoundingClientRect().right + 10) + 'px'; h.classList.add('on');
+      requestAnimationFrame(() => h.classList.add('in'));
+      addEventListener('keydown', off, true); addEventListener('pointerdown', off, true); setTimeout(off, 7000);
+    });
+  }
 })();

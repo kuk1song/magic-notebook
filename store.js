@@ -205,6 +205,8 @@
     t.splice(i, 1); setJ('trash', t);
     return true;
   }
+  /* 清空「最近删除」:里面的字从这个浏览器里去掉,找不回来 */
+  function clearTrash() { if (demo || frozen) return false; del('trash'); return get('trash') == null; }
   function markdown() { return list().reverse().filter(p => p.t.trim()).map(p => '## ' + stamp(p.c) + '\n\n' + p.t.trim() + '\n').join('\n'); }
   function dump() {
     const o = { app: 'magic-notebook', v: 1, at: Date.now(), keys: {} };
@@ -238,7 +240,7 @@
 
   window.Book = {
     demo, tpl, errs, load, save, saveList, tail, getPref, setPref, split, join, hash, day, stamp,
-    list, open, newPage, remove, restore, trash, markdown, dump, merge, setTpl, lastTpl,
+    list, open, newPage, remove, restore, trash, clearTrash, markdown, dump, merge, setTpl, lastTpl,
     freeze() { frozen = true; },
     get id() { return page().id; },
     pageKey: () => P + 'p:' + page().id

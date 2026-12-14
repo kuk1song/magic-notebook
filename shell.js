@@ -24,6 +24,9 @@
 
   const BRAND = '闲笔';            // 名字(2026-12-14 定,英文 Idle Pen)只写在这里和 index.html。界面上叫「主题」「笔记」(2026-12-14 定),代码里仍叫模板(tpl)、页(page)
   const ICON = {
+    pen: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8.2 3.2H4.6A1.9 1.9 0 0 0 2.7 5.1v8.3a1.9 1.9 0 0 0 1.9 1.9h8.3a1.9 1.9 0 0 0 1.9-1.9V9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.6 2.3l2.1 2.1-6.3 6.3-2.7.6.6-2.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    trash: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.3h10.4M6.3 4.3V2.9h3.4v1.4M4.2 4.3l.6 8.4a1 1 0 0 0 1 .9h4.4a1 1 0 0 0 1-.9l.6-8.4M6.7 7v3.8M9.3 7v3.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chev: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     down: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     dots: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="2.5" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11.5" cy="7" r="1.3" fill="currentColor"/></svg>',
@@ -98,7 +101,6 @@
       header { padding-top: 24px; min-height: 68px; }
       #tabs button { min-height: 40px; padding: 0 13px; }
       #tabs { padding: 2px; }
-      #new { min-height: 44px; }
       :host([data-v="b"]) #grab::after { inset: -10px -36px -34px; }      /* 一屏:小横条下面那块空白也算它,好点 */
     }
     /* 一排和一屏互换时,里面的东西淡入 */
@@ -140,11 +142,20 @@
     /* 页 */
     .hd { display: flex; align-items: center; gap: 10px; min-height: 40px; }
     .hd h2 { margin: 0 auto 0 0; }
-    #newHint { font-size: 12.5px; color: var(--ink3); }
-    #new { flex: none; border-radius: 999px; padding: 7px 15px; font-size: 13.5px; font-weight: 600; color: #fff; background: var(--btn); }
-    #new[disabled] { background: rgba(0,0,0,.07); color: var(--ink4); cursor: default; }
-    @media (hover: hover) { #new:not([disabled]):hover { background: var(--btn2); } }
-    :host([data-v="a"]) .hd { flex-direction: row-reverse; justify-content: flex-end; margin: 4px 0 6px; }
+    :host([data-v="a"]) .hd { display: none; }
+    :host([data-v="a"]) #sP { padding-top: 6px; }
+    /* 新建笔记:一排里是顶栏上的写字图标(只在「笔记」标签下),一屏里在「笔记」标题右边 */
+    #new, #new2 { color: var(--acc); } #new svg, #new2 svg { width: 16px; height: 16px; }
+    #new { display: none; } :host([data-v="a"][data-tab="p"]) #new { display: grid; }
+    #new2 { background: rgba(0,113,227,.1); }
+    @media (hover: hover) { #new2:hover { background: rgba(0,113,227,.17); } }
+    #tools[hidden] { display: none; }
+    .srch { display: block; width: 100%; height: 36px; margin: 2px 0 6px; padding: 0 12px; border: 0; border-radius: 11px; background: rgba(0,0,0,.055); color: var(--ink);
+      font: inherit; font-size: 14px; outline: none; -webkit-appearance: none; appearance: none; }
+    .srch::placeholder { color: var(--ink4); opacity: 1; }
+    .srch:focus-visible { box-shadow: 0 0 0 2px #0071e3; }
+    @media (pointer: coarse) { .srch { font-size: 16px; height: 40px; } }      /* 手机上不到 16px 的输入框,点进去页面会被放大 */
+    mark { background: rgba(255,204,0,.45); color: inherit; border-radius: 3px; }
     #pages { margin-top: 4px; }
     .row { display: flex; align-items: center; border-radius: 12px; }
     .row[aria-current="true"] { background: var(--cur); }
@@ -152,10 +163,33 @@
     .pg u { display: block; text-decoration: none; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pg i { display: block; font-style: normal; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
     .pg i em { font-style: normal; font-weight: 600; color: var(--acct); }
+    .none { padding: 18px 12px; font-size: 13px; color: var(--ink3); }
     .x { flex: none; min-width: 44px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; color: var(--ink3); }
+    .x.xi { display: grid; place-items: center; color: var(--ink4); }
+    .x.xi svg { width: 16px; height: 16px; }
     @media (pointer: coarse) { .x { min-height: 44px; } }
-    @media (hover: hover) { .row:not([aria-current="true"]):hover { background: rgba(0,0,0,.045); } .x:hover { color: var(--danger); } }
-    #trashBox h2 { margin-top: 18px; }
+    @media (hover: hover) { .row:not([aria-current="true"]):hover { background: rgba(0,0,0,.045); } .x:hover { color: var(--ink); } }
+    /* 每行「…」点开的小菜单 */
+    .menu { position: absolute; z-index: 5; min-width: 136px; padding: 5px; border-radius: 14px; background: #fff; box-shadow: 0 10px 34px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.06); }
+    .mi { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 12px; border-radius: 10px; font-size: 14px; text-align: left; }
+    .mi.danger { color: var(--danger); } .mi svg { width: 16px; height: 16px; }
+    @media (hover: hover) { .mi:hover { background: rgba(0,0,0,.05); } }
+    @media (pointer: coarse) { .mi { min-height: 44px; } }
+    /* 最近删除:列表下面折叠的一行 */
+    .fold { display: flex; align-items: center; gap: 7px; width: 100%; margin-top: 10px; padding: 12px 12px 4px; border-top: 1px solid rgba(0,0,0,.08); font-size: 13px; color: var(--ink3); text-align: left; }
+    .fold small { font-size: 12px; font-variant-numeric: tabular-nums; }
+    .fold svg { width: 10px; height: 10px; margin-left: auto; transition: transform .2s; }
+    .fold[aria-expanded="true"] svg { transform: rotate(90deg); }
+    .tw { margin-top: 4px; }
+    .tnote { display: flex; align-items: center; gap: 8px; margin: 4px 12px 0; font-size: 12px; color: var(--ink3); }
+    .clr { margin-left: auto; min-height: 32px; padding: 0 4px; font-size: 12.5px; color: var(--danger); white-space: nowrap; }
+    @media (pointer: coarse) { .fold { min-height: 44px; } .clr { min-height: 44px; } }
+    /* 删掉之后底下出来的一条:能撤销 */
+    #toast { position: absolute; left: 50%; bottom: 14px; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 9px 15px; border-radius: 999px; background: rgba(20,20,22,.92); color: #fff;
+      font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s, transform .2s, visibility 0s .2s; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    #toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+    #toast button { color: #6cb6ff; font-weight: 600; }
+    @media (pointer: coarse) { #toast button::after { content: ''; position: absolute; inset: -12px; } #toast button { position: relative; } }
 
     /* 导出和备份:一排里是第三个标签,一屏里是右上角「…」的菜单 */
     #sK { display: none; flex: none; border-radius: 18px; }
@@ -212,6 +246,7 @@
         <button type="button" role="tab" data-tab="p">笔记<small id="pc"></small></button>
         <button type="button" role="tab" data-tab="k">导出·备份<i class="dot"></i></button>
       </div>
+      <button class="ic" id="new" type="button" aria-label="新建笔记" title="新建笔记">${ICON.pen}</button>
       <button class="ic" id="more" type="button" aria-label="导出和备份" aria-expanded="false" title="导出和备份">${ICON.dots}<i class="dot"></i></button>
       <button class="ic" id="close" type="button" aria-label="收起" title="收起（Esc）">${ICON.x}</button>
     </header>
@@ -222,11 +257,13 @@
         <div id="tiprow"><div id="tip"></div></div>
       </section>
       <section id="sP">
-        <div class="hd"><h2>笔记</h2><span id="newHint"></span><button id="new" type="button">＋ 新建笔记</button></div>
+        <div class="hd"><h2>笔记</h2><button class="ic" id="new2" type="button" aria-label="新建笔记" title="新建笔记">${ICON.pen}</button></div>
+        <div id="tools" hidden><input class="srch" id="q" type="search" placeholder="搜索笔记" aria-label="搜索笔记" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
         <div id="pages"></div>
         <div id="trashBox"></div>
       </section>
     </div>
+    <div id="toast" role="status"></div>
     <section id="sK">
       <button class="k" id="md" type="button"><b>导出全部文字</b><i>所有笔记合成一个文档，拿去别处用</i></button>
       <button class="k" id="bk" type="button"><b>下载备份</b><i>存成一个文件，换浏览器、换手机时用</i></button>
@@ -239,7 +276,9 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del(k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
   // 不抢输入框的焦点,也不让模板自己的全局点击处理碰到这里
-  host.addEventListener('mousedown', e => { e.stopPropagation(); if (!(e.target && e.target.id === 'file')) e.preventDefault(); });
+  const inQ = e => { const t = e.composedPath()[0]; return !!t && t.id === 'q'; };      // 是不是搜索框里的事
+  host.addEventListener('mousedown', e => { e.stopPropagation(); if (!inQ(e)) e.preventDefault(); });
+  for (const t of ['keydown', 'keyup', 'keypress', 'beforeinput', 'input', 'paste', 'compositionstart', 'compositionupdate', 'compositionend']) host.addEventListener(t, e => { if (inQ(e)) e.stopPropagation(); });   // 在搜索框里打的字不让主题听到(有的主题一听到按键就把焦点拿回去)
   for (const t of ['click', 'pointerdown', 'pointerup', 'mouseup', 'touchstart', 'wheel']) host.addEventListener(t, e => e.stopPropagation());
 
   $('openName').textContent = me ? me[1] : '本';
@@ -247,7 +286,16 @@
   const isUp = () => host.dataset.v === 'b';      // 一屏(展开着)
   function setMore(v) { host.classList.toggle('more', v); $('more').setAttribute('aria-expanded', String(v)); }
   function setTab(t) { host.dataset.tab = t; ss.set('mn:tab', t); for (const b of $('tabs').children) b.setAttribute('aria-selected', String(b.dataset.tab === t)); if (t === 't') centerCur(); }
-  function show(v) { on = v; host.classList.toggle('on', v); $('open').setAttribute('aria-expanded', String(v)); if (v) { render(); centerCur(); } else setMore(false); }
+  let backTo = null;      // 打开面板前焦点在哪(一般是写字的地方)
+  function show(v) {
+    if (v && !on) { backTo = document.activeElement !== host ? document.activeElement : null; setQuery(''); trashOpen = false; }
+    on = v; host.classList.toggle('on', v); $('open').setAttribute('aria-expanded', String(v));
+    if (v) { render(); centerCur(); return; }
+    setMore(false); closeMenu();
+    if (root.activeElement === $('q')) {      // 焦点在搜索框里:收起时还回去(手机上只收键盘,不再弹起来)
+      $('q').blur(); if (backTo && backTo.isConnected && backTo.focus && !matchMedia('(pointer: coarse)').matches) backTo.focus({ preventScroll: true });
+    }
+  }
   $('open').addEventListener('click', () => {
     // 手机上先收起键盘,面板才不会被键盘挡住
     if (!on && matchMedia('(pointer: coarse)').matches && document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -257,11 +305,12 @@
   $('veil').addEventListener('click', () => show(false));
   $('more').addEventListener('click', e => { e.stopPropagation(); setMore(!host.classList.contains('more')); });
   $('sK').addEventListener('click', e => e.stopPropagation());
-  $('panel').addEventListener('click', () => { if (isUp()) setMore(false); });        // 一屏:点菜单以外的地方收起菜单
+  $('panel').addEventListener('click', () => { closeMenu(); if (isUp()) setMore(false); });        // 点菜单以外的地方收起菜单
+  $('scroll').addEventListener('scroll', () => closeMenu(), { passive: true }); $('sP').addEventListener('scroll', () => closeMenu(), { passive: true });
   for (const b of $('tabs').children) b.addEventListener('click', () => setTab(b.dataset.tab));
   addEventListener('keydown', e => {
     if (!on) return;
-    if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); if (isUp() && host.classList.contains('more')) setMore(false); else show(false); return; }
+    if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); if (closeMenu(true)) return; if (isUp() && host.classList.contains('more')) setMore(false); else if (query) { setQuery(''); render(); } else show(false); return; }
     // 面板开着时接着打字:自己收起,不用先去关
     if (document.activeElement !== host && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key.length === 1 || e.key === 'Process' || e.isComposing)) show(false);
   }, true);
@@ -342,6 +391,98 @@
   }
   const tipOf = t => '<b>' + esc(t[1]) + '</b>' + esc(t[2]);
 
+  /* 笔记列表(2026-12-14 第八轮定):新建是写字图标;上面一个搜索框;每行一个「…」,点开再点「删除」,删后能撤销;「最近删除」是列表下面折叠的一行 */
+  let query = '', trashOpen = false, menu = null, toastT = 0;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tag === 'button') e.type = 'button'; if (html != null) e.innerHTML = html; return e; };
+  const scroller = () => [$('sP'), $('scroll')].find(e => e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+  function toast(msg, undo) {
+    const t = $('toast'); clearTimeout(toastT); t.textContent = msg;
+    if (undo) { const u = el('button', '', '撤销'); u.addEventListener('click', () => { t.classList.remove('on'); undo(); }); t.append(u); }
+    t.classList.add('on'); toastT = setTimeout(() => t.classList.remove('on'), 5000);
+  }
+  const toastDel = id => { const kept = B.trash().some(x => x.id === id); toast(kept ? '已移到最近删除' : '已删除', kept ? () => { if (B.restore(id)) render(); } : null); };   // 空白的不进「最近删除」,也就没得撤销
+  function closeMenu(focus) {
+    if (!menu) return false;
+    const x = menu.owner, had = menu.contains(root.activeElement); menu.remove(); menu = null;
+    if (x.isConnected) { x.setAttribute('aria-expanded', 'false'); if (focus && had) x.focus(); }
+    return true;
+  }
+  function doNew() {
+    flush(); const c = B.list().find(p => p.id === B.id);
+    if (c && !c.t.trim()) return show(false);      // 这条还空着:它就是新的一条,收起面板接着写
+    B.newPage(); B.freeze(); location.reload();
+  }
+  function doDelete(p, isCur) {
+    closeMenu();
+    if (!B.remove(p.id)) return toast('没删成');
+    if (isCur) { ss.set('mn:reopen', '1'); ss.set('mn:undo', p.id); location.reload(); return; }      // 删的是正在写的这条:重新载入后再出「撤销」
+    render(); toastDel(p.id);
+  }
+  function rowMenu(x, p, isCur, byKey) {
+    if (menu && menu.owner === x) return closeMenu(byKey); closeMenu();
+    const m = menu = el('div', 'menu'); m.owner = x; m.setAttribute('role', 'menu'); x.setAttribute('aria-expanded', 'true');
+    const d = el('button', 'mi danger', ICON.trash + '<span>删除</span>'); d.setAttribute('role', 'menuitem');
+    d.addEventListener('click', e => { e.stopPropagation(); doDelete(p, isCur); });
+    m.append(d); panel.append(m);
+    const pr = panel.getBoundingClientRect(), r = x.getBoundingClientRect(), mh = m.offsetHeight, below = r.bottom + mh <= pr.bottom - 8;
+    m.style.right = Math.max(8, pr.right - r.right + 4) + 'px'; m.style.top = Math.max(8, below ? r.bottom - pr.top - 4 : r.top - pr.top - mh + 4) + 'px';
+    if (byKey) d.focus();
+  }
+  function snippet(t, re) {      // 搜到的那一段:前面留十来个字,搜的字标出来
+    const m = re.exec(t), i = m.index, line = t.lastIndexOf('\n', i - 1) + 1, a = Math.max(line, i - 12); let z = t.indexOf('\n', i + m[0].length); if (z < 0) z = t.length;
+    return (a > 0 ? '…' : '') + esc(t.slice(a, i).replace(/^\s+/, '')) + '<mark>' + esc(m[0]) + '</mark>' + esc(t.slice(i + m[0].length, Math.min(z, a + 60)));
+  }
+  function noteRow(p, isCur, re) {
+    const row = el('div', 'row'); row.setAttribute('aria-current', String(isCur));
+    const b = el('button', 'pg', `<u>${re ? snippet(p.t, re) : esc(firstLine(p.t) || '（空白）')}</u><i>${isCur ? '<em>正在写</em> · ' : ''}${esc(when(p.c))} · ${count(p.t)} 字</i>`);
+    b.addEventListener('click', () => { if (isCur) return show(false); flush(); if (B.open(p.id)) location.reload(); });   // open 之后这个页面不再写
+    const x = el('button', 'x xi', ICON.dots); x.setAttribute('aria-label', '更多'); x.title = '更多'; x.setAttribute('aria-haspopup', 'menu'); x.setAttribute('aria-expanded', 'false');
+    x.addEventListener('click', e => { e.stopPropagation(); rowMenu(x, p, isCur, !e.detail); });
+    row.append(b, x); return row;
+  }
+  function renderList(all) {
+    const cur = B.id, box = $('pages'); box.textContent = ''; closeMenu();
+    const re = query ? new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') : null, items = re ? all.filter(p => re.test(p.t)) : all;
+    for (const p of items) box.append(noteRow(p, p.id === cur, re));
+    if (!items.length) { const n = el('div', 'none'); n.textContent = '没有找到'; box.append(n); }
+    $('trashBox').hidden = !!query;      // 搜的时候只看搜到的
+  }
+  function renderTrash() {
+    const tr = B.trash(), tb = $('trashBox'), had = !!(root.activeElement && root.activeElement.classList.contains('fold')); tb.textContent = '';
+    if (!tr.length) return;
+    const f = el('button', 'fold', `<span>最近删除</span><small>${tr.length}</small>${ICON.chev}`); f.setAttribute('aria-expanded', String(trashOpen));
+    f.addEventListener('click', () => { trashOpen = !trashOpen; clearTimeout(toastT); $('toast').classList.remove('on'); renderTrash(); if (trashOpen) { const s = scroller(), nf = $('trashBox').firstChild; if (s) s.scrollTop += nf.getBoundingClientRect().top - s.getBoundingClientRect().top - 6; } });   // 展开后把这一行带到上面,不然看不出展开了
+    tb.append(f); if (had) f.focus();
+    if (!trashOpen) return;
+    const w = el('div', 'tw');
+    for (const p of tr) {
+      const row = el('div', 'row'), d = el('div', 'pg', `<u>${esc(firstLine(p.t))}</u><i>${esc(when(p.c))} · ${count(p.t)} 字</i>`), r = el('button', 'x');
+      r.textContent = '恢复'; r.addEventListener('click', () => { if (B.restore(p.id)) render(); });
+      row.append(d, r); w.append(row);
+    }
+    const n = el('div', 'tnote'); n.textContent = '最多留 30 条，再多会顶掉最早的。';
+    const c = el('button', 'clr'); c.textContent = '清空';
+    c.addEventListener('click', () => {
+      if (!c.dataset.arm) { c.dataset.arm = 1; c.textContent = '确认清空'; setTimeout(() => { if (c.isConnected) { delete c.dataset.arm; c.textContent = '清空'; } }, 2600); return; }
+      if (B.clearTrash()) { clearTimeout(toastT); $('toast').classList.remove('on'); render(); } else c.textContent = '没清成';      // 清空了就撤销不了,底下那条「撤销」也收掉
+    });
+    n.append(c); tb.append(w, n);
+  }
+  function renderNotes(all) {
+    $('pc').textContent = all.length > 1 ? String(all.length) : '';
+    $('tools').hidden = all.length < 2 && !query;      // 只有一条时没东西可搜
+    renderList(all); renderTrash();
+  }
+  function setQuery(v, typed) {      // 搜的时候卡片不跟着结果变矮(不然面板一边打字一边跳)
+    query = v; if (!typed) $('q').value = v; const sp = $('sP');
+    if (!v) sp.style.minHeight = ''; else if (!sp.style.minHeight) sp.style.minHeight = sp.offsetHeight + 'px';
+  }
+  $('q').addEventListener('input', () => {
+    setQuery($('q').value.trim(), true); renderList(B.list());
+    const s = scroller(); if (s) { const d = $('q').getBoundingClientRect().top - s.getBoundingClientRect().top; if (d < 0) s.scrollTop += d - 8; }      // 搜索框要一直看得见
+  });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) $('q').blur(); });      // 手机上按「搜索」收起键盘
+
   function render() {
     const grid = $('grid'); grid.textContent = '';
     const tipMe = () => { $('tip').innerHTML = me ? tipOf(me) : ''; };
@@ -359,36 +500,7 @@
     }
     tipMe();
 
-    const cur = B.id, all = B.list(), box = $('pages'); box.textContent = '';
-    const curPage = all.find(p => p.id === cur);
-    $('new').disabled = !curPage || !curPage.t.trim();
-    $('newHint').textContent = $('new').disabled ? '这条还空着' : '';
-    $('pc').textContent = all.length > 1 ? String(all.length) : '';
-    for (const p of all) {
-      const row = document.createElement('div'); row.className = 'row'; row.setAttribute('aria-current', String(p.id === cur));
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'pg';
-      b.innerHTML = `<u>${esc(firstLine(p.t) || '（空白）')}</u><i>${p.id === cur ? '<em>正在写</em> · ' : ''}${esc(when(p.c))} · ${count(p.t)} 字</i>`;
-      b.addEventListener('click', () => { if (p.id === cur) return show(false); flush(); if (B.open(p.id)) location.reload(); });   // open 之后这个页面不再写
-      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '删除';
-      x.addEventListener('click', () => {
-        if (!x.dataset.arm) { x.dataset.arm = 1; x.textContent = '确认删除'; setTimeout(() => { delete x.dataset.arm; x.textContent = '删除'; }, 2600); return; }
-        if (!B.remove(p.id)) { x.textContent = '没删成'; return; }
-        if (p.id === cur) { ss.set('mn:reopen', '1'); location.reload(); } else render();
-      });
-      row.append(b, x); box.appendChild(row);
-    }
-    const tr = B.trash(), tb = $('trashBox'); tb.textContent = '';
-    if (tr.length) {
-      const h = document.createElement('h2'); h.style.display = 'flex'; h.textContent = '最近删除（最多留 30 条）'; tb.appendChild(h);
-      for (const p of tr) {
-        const row = document.createElement('div'); row.className = 'row';
-        const d = document.createElement('div'); d.className = 'pg';
-        d.innerHTML = `<u>${esc(firstLine(p.t))}</u><i>${esc(when(p.c))} · ${count(p.t)} 字</i>`;
-        const r = document.createElement('button'); r.type = 'button'; r.className = 'x'; r.textContent = '恢复';
-        r.addEventListener('click', () => { if (B.restore(p.id)) render(); });
-        row.append(d, r); tb.appendChild(row);
-      }
-    }
+    const all = B.list(); renderNotes(all);
     let last = 0; try { last = +localStorage.getItem('mn:bk') || 0; } catch (e) {}
     const days = last ? Math.floor((Date.now() - last) / 864e5) : -1;
     $('bkNote').textContent = '字只存在这个浏览器里；清浏览数据或换浏览器就没有了。' + (days < 0 ? '还没有备份过。' : days === 0 ? '今天备份过。' : '上次备份是 ' + days + ' 天前。');
@@ -399,7 +511,7 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
-  $('new').addEventListener('click', () => { flush(); B.newPage(); B.freeze(); location.reload(); });
+  $('new').addEventListener('click', doNew); $('new2').addEventListener('click', doNew);
   $('md').addEventListener('click', () => download(BRAND + '-' + B.day(Date.now()) + '.md', B.markdown(), 'text/markdown;charset=utf-8'));
   $('bk').addEventListener('click', () => {
     download(BRAND + '-备份-' + B.day(Date.now()) + '.json', JSON.stringify(B.dump()), 'application/json');
@@ -424,7 +536,9 @@
 
   host.dataset.v = ss.get('mn:up') === '1' ? 'b' : 'a'; $('grab').setAttribute('aria-expanded', String(isUp())); setTab(ss.get('mn:tab') || 't');      // 这个标签页里上次是一排还是一屏、在哪个标签
   if (me) document.title = me[1] + ' · ' + BRAND;
-  if (ss.get('mn:reopen') === '1') { ss.del('mn:reopen'); show(true); }      // 刚换完模板:面板接着开
+  if (ss.get('mn:reopen') === '1') {      // 刚换完模板、刚删了正在写的那条:面板接着开
+    ss.del('mn:reopen'); show(true); const u = ss.get('mn:undo'); if (u) { ss.del('mn:undo'); toastDel(u); }
+  }
   else if (!B.errs.length) hintOnce();
 
   // 首次提示(2026-12-14 定):这个浏览器里第一次打开时在按钮旁出现一次,打字、点一下或 7 秒后消失。出现过记在 mn:hint;读不了存储就不出

@@ -1,5 +1,5 @@
 /* 闲笔:外壳。每个模板页都载入它。左上角一个写着模板名的按钮,点开是底部浮起的玻璃面板:
-   先是一排(模板 / 页 / 导出·备份三个标签),往上拉或点小横条变成一屏。
+   先是一排(模板 / 页 / 设置三个标签),往上拉或点小横条变成一屏。
    样子和交互定自原型 proto-1213-glass(结构「上拉」、质感「液态」,2026-12-14 选定;原型已打包,见 README)。
    ?demo=1(截图用)时不出现。 */
 (function () {
@@ -29,6 +29,7 @@
     chev: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     down: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    gear: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.24 2.24"/><circle cx="8" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
     dots: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="2.5" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11.5" cy="7" r="1.3" fill="currentColor"/></svg>',
     ok: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.3 2.3 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -89,6 +90,7 @@
     :host(.more) #more { background: var(--ink); color: #fff; }
     .dot { display: none; width: 7px; height: 7px; border-radius: 50%; background: #ff9f0a; }
     :host(.due) .dot { display: inline-block; }
+    #more svg { width: 15px; height: 15px; }
     #more .dot { position: absolute; right: 0; top: 0; box-shadow: 0 0 0 2px #fff; }
     #tabs { display: none; margin-right: auto; padding: 3px; gap: 2px; border-radius: 999px; background: var(--card); }
     :host([data-v="a"]) #tabs { display: flex; }
@@ -163,6 +165,15 @@
     .pg u { display: block; text-decoration: none; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pg i { display: block; font-style: normal; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
     .pg i em { font-style: normal; font-weight: 600; color: var(--acct); }
+    /* 日期栏(2026-12-15 定):每行左边写几号、几月,同一天写了几条只写一次;没有分段标题,只有往年的前面有一行年份。搜索时不用日期栏 */
+    .pg.dr { position: relative; display: flex; align-items: center; padding-left: 4px; }
+    .rail { flex: none; width: 44px; margin-right: 6px; display: flex; flex-direction: column; align-items: center; color: var(--ink3); font-variant-numeric: tabular-nums; }
+    .rail b { font-size: 17px; font-weight: 600; line-height: 1.15; color: var(--ink2); } .rail small { font-size: 10.5px; line-height: 1.2; }
+    .tx { flex: 1; min-width: 0; display: block; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }      /* 只给读屏:完整的日期 */
+    .sec { display: flex; align-items: center; gap: 10px; margin: 16px 12px 4px; font-size: 12px; font-weight: 400; line-height: 1.2; color: var(--ink4); }
+    .sec::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,.08); }
+    #pages > .sec:first-child { margin-top: 8px; }
     .none { padding: 18px 12px; font-size: 13px; color: var(--ink3); }
     .x { flex: none; min-width: 44px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; color: var(--ink3); }
     .x.xi { display: grid; place-items: center; color: var(--ink4); }
@@ -191,7 +202,8 @@
     #toast button { color: #6cb6ff; font-weight: 600; }
     @media (pointer: coarse) { #toast button::after { content: ''; position: absolute; inset: -12px; } #toast button { position: relative; } }
 
-    /* 导出和备份:一排里是第三个标签,一屏里是右上角「…」的菜单 */
+    /* 设置(里面是导出和备份;2026-12-15 从「导出·备份」改名):一排里是第三个标签,一屏里是右上角齿轮点开的菜单 */
+    .kh { margin: 8px 12px 4px; line-height: 1.5; }
     #sK { display: none; flex: none; border-radius: 18px; }
     .k { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px; }
     .k b { display: block; font-size: 14px; font-weight: 600; }
@@ -244,10 +256,10 @@
       <div id="tabs" role="tablist" aria-label="分栏">
         <button type="button" role="tab" data-tab="t">主题</button>
         <button type="button" role="tab" data-tab="p">笔记<small id="pc"></small></button>
-        <button type="button" role="tab" data-tab="k">导出·备份<i class="dot"></i></button>
+        <button type="button" role="tab" data-tab="k">设置<i class="dot"></i></button>
       </div>
       <button class="ic" id="new" type="button" aria-label="新建笔记" title="新建笔记">${ICON.pen}</button>
-      <button class="ic" id="more" type="button" aria-label="导出和备份" aria-expanded="false" title="导出和备份">${ICON.dots}<i class="dot"></i></button>
+      <button class="ic" id="more" type="button" aria-label="设置" aria-expanded="false" title="设置">${ICON.gear}<i class="dot"></i></button>
       <button class="ic" id="close" type="button" aria-label="收起" title="收起（Esc）">${ICON.x}</button>
     </header>
     <div id="scroll">
@@ -265,6 +277,7 @@
     </div>
     <div id="toast" role="status"></div>
     <section id="sK">
+      <h2 class="kh">设置</h2>
       <button class="k" id="md" type="button"><b>导出全部文字</b><i>所有笔记合成一个文档，拿去别处用</i></button>
       <button class="k" id="bk" type="button"><b>下载备份</b><i>存成一个文件，换浏览器、换手机时用</i></button>
       <button class="k" id="rs" type="button"><b>导入备份</b><i>把备份里的笔记加回来；同一条留较新的那份</i></button>
@@ -389,6 +402,10 @@
     if (d === B.day(now - 864e5)) return '昨天 ' + hm;
     const D = new Date(ms); return (D.getFullYear() === new Date(now).getFullYear() ? '' : D.getFullYear() + ' 年 ') + (D.getMonth() + 1) + ' 月 ' + D.getDate() + ' 日';
   }
+  function whenIn(ms) {      // 有日期栏时每行小字里的时间:几号已经在栏里,这里只说周几和几点;完整的日期留给读屏
+    const w = when(ms); if (/^[今昨]天/.test(w)) return esc(w);
+    return '<span class="vh">' + esc(w) + ' </span>周' + '日一二三四五六'[new Date(ms).getDay()] + ' ' + B.stamp(ms).slice(11);
+  }
   const tipOf = t => '<b>' + esc(t[1]) + '</b>' + esc(t[2]);
 
   /* 笔记列表(2026-12-14 第八轮定):新建是写字图标;上面一个搜索框;每行一个「…」,点开再点「删除」,删后能撤销;「最近删除」是列表下面折叠的一行 */
@@ -432,9 +449,10 @@
     const m = re.exec(t), i = m.index, line = t.lastIndexOf('\n', i - 1) + 1, a = Math.max(line, i - 12); let z = t.indexOf('\n', i + m[0].length); if (z < 0) z = t.length;
     return (a > 0 ? '…' : '') + esc(t.slice(a, i).replace(/^\s+/, '')) + '<mark>' + esc(m[0]) + '</mark>' + esc(t.slice(i + m[0].length, Math.min(z, a + 60)));
   }
-  function noteRow(p, isCur, re) {
+  function noteRow(p, isCur, re, first) {      // re:在搜索(不用日期栏);first:这一天的第一条(日期栏里写几号)
     const row = el('div', 'row'); row.setAttribute('aria-current', String(isCur));
-    const b = el('button', 'pg', `<u>${re ? snippet(p.t, re) : esc(firstLine(p.t) || '（空白）')}</u><i>${isCur ? '<em>正在写</em> · ' : ''}${esc(when(p.c))} · ${count(p.t)} 字</i>`);
+    const D = new Date(p.c), tx = `<u>${re ? snippet(p.t, re) : esc(firstLine(p.t) || '（空白）')}</u><i>${isCur ? '<em>正在写</em> · ' : ''}${re ? esc(when(p.c)) : whenIn(p.c)} · ${count(p.t)} 字</i>`;
+    const b = el('button', re ? 'pg' : 'pg dr', re ? tx : `<span class="rail" aria-hidden="true">${first ? '<b>' + D.getDate() + '</b><small>' + (D.getMonth() + 1) + ' 月</small>' : ''}</span><span class="tx">${tx}</span>`);
     b.addEventListener('click', () => { if (isCur) return show(false); flush(); if (B.open(p.id)) location.reload(); });   // open 之后这个页面不再写
     const x = el('button', 'x xi', ICON.dots); x.setAttribute('aria-label', '更多'); x.title = '更多'; x.setAttribute('aria-haspopup', 'menu'); x.setAttribute('aria-expanded', 'false');
     x.addEventListener('click', e => { e.stopPropagation(); rowMenu(x, p, isCur, !e.detail); });
@@ -443,7 +461,12 @@
   function renderList(all) {
     const cur = B.id, box = $('pages'); box.textContent = ''; closeMenu();
     const re = query ? new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') : null, items = re ? all.filter(p => re.test(p.t)) : all;
-    for (const p of items) box.append(noteRow(p, p.id === cur, re));
+    let yr = new Date().getFullYear(), day = '';
+    for (const p of items) {
+      const d = B.day(p.c), y = +d.slice(0, 4), first = d !== day; day = d;
+      if (!re && y !== yr) { yr = y; box.append(el('h3', 'sec', '<span>' + y + ' 年</span>')); }
+      box.append(noteRow(p, p.id === cur, re, first));
+    }
     if (!items.length) { const n = el('div', 'none'); n.textContent = '没有找到'; box.append(n); }
     $('trashBox').hidden = !!query;      // 搜的时候只看搜到的
   }
